@@ -1,0 +1,17 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+.env
+backend/.env
+
+# Node
+node_modules/
+frontend/dist/
+frontend/node_modules/
+
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
+*.log
