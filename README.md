@@ -99,6 +99,35 @@ stay within the free-tier rate limit.
 
 ---
 
+## Deploy (use it from web & phone)
+
+The app ships as a **single Docker image**: the frontend is compiled and served
+by FastAPI, so everything lives behind one public URL — open it in any browser,
+desktop or mobile.
+
+### Run the production image locally
+
+```bash
+docker build -t finscope .
+docker run -p 8000:8000 -e FMP_API_KEY=your_key_here finscope
+# open http://localhost:8000
+```
+
+### Deploy to Render (free tier, ~2 minutes)
+
+1. Push this repo to GitHub (already done if you're reading this there).
+2. On <https://render.com>: **New + → Blueprint**, and select this repo.
+   Render reads [`render.yaml`](./render.yaml) and provisions a Docker web service.
+3. When prompted, set the **`FMP_API_KEY`** environment variable to your key.
+4. Deploy. Render gives you a public `https://finscope-xxxx.onrender.com` URL —
+   that's your app, reachable from any phone or computer.
+
+> The same image works on **Railway** or **Fly.io** — they inject a `$PORT`
+> which the container already respects. Just set `FMP_API_KEY` in their dashboard.
+
+> On Render's free tier the service sleeps after inactivity and takes a few
+> seconds to wake on the first request.
+
 ## Notes
 
 - **Not investment advice.** Data is provided for educational/informational use.

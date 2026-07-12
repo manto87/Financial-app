@@ -9,6 +9,7 @@ backend/.env
 node_modules/
 frontend/dist/
 frontend/node_modules/
+backend/static/
 
 # Editors / OS
 .DS_Store

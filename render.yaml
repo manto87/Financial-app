@@ -1,0 +1,15 @@
+# One-click deploy to Render (https://render.com) as a single Docker web service.
+# In the Render dashboard: New + > Blueprint > point at this repo.
+# Then set the FMP_API_KEY environment variable (marked sync:false below).
+services:
+  - type: web
+    name: finscope
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: FMP_API_KEY
+        sync: false
+      - key: CACHE_TTL
+        value: "600"
