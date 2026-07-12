@@ -128,6 +128,23 @@ docker run -p 8000:8000 -e FMP_API_KEY=your_key_here finscope
 > On Render's free tier the service sleeps after inactivity and takes a few
 > seconds to wake on the first request.
 
+## Continuous integration & image builds
+
+Two GitHub Actions workflows run automatically (see [`.github/workflows`](./.github/workflows)):
+
+- **CI** (`ci.yml`) — on every push and PR: typechecks & builds the frontend and
+  installs & imports the backend, so broken code is caught before deploy.
+- **Docker** (`docker.yml`) — on pushes to `main`/`claude/**` and version tags:
+  builds the image and publishes it to the GitHub Container Registry at
+  `ghcr.io/<owner>/<repo>`. No external secrets required — it uses the built-in
+  `GITHUB_TOKEN`.
+
+Once published you can deploy the prebuilt image directly instead of building:
+
+```bash
+docker run -p 8000:8000 -e FMP_API_KEY=your_key_here ghcr.io/manto87/financial-app:latest
+```
+
 ## Notes
 
 - **Not investment advice.** Data is provided for educational/informational use.
